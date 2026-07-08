@@ -1,66 +1,34 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client";
+
+import Link from "next/link";
+import { Container, Title, Text, Button, Group, Stack, Center } from "@mantine/core";
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <Container size="md" py={80}>
+      <Center style={{ minHeight: "60vh" }}>
+        <Stack align="center" gap="lg" style={{ textAlign: "center" }}>
+          {/* Título Principal */}
+          <Title order={1} size="48px" fw={900} c="blue">
+            Bienvenidos a DevCommerce
+          </Title>
+          
+          {/* Descripción */}
+          <Text size="lg" c="dimmed" style={{ maxWidth: "600px" }}>
+            Una plataforma de aprendizaje práctica diseñada para dominar el desarrollo fullstack consumiendo APIs con Next.js en el frontend y NestJS en el backend.
+          </Text>
+
+          {/* Botones de Llamado a la Acción (CTA) */}
+          <Group gap="md" mt="xl">
+            <Button size="lg" component={Link} href="/products">
+              Ver Panel de Productos
+            </Button>
+            <Button size="lg" variant="outline" color="blue" component={Link} href="/login">
+              Iniciar Sesión
+            </Button>
+          </Group>
+        </Stack>
+      </Center>
+    </Container>
   );
 }
