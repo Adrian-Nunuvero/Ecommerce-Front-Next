@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import '@mantine/core/styles.css';
+import '@mantine/notifications/styles.css'; // <-- 1. IMPORTAR ESTILOS DE NOTIFICACIONES
 import "./globals.css";
 import { ColorSchemeScript, MantineProvider } from "@mantine/core";
-import Navbar from "@/components/Navbar"; // <- Importamos el Navbar
+import { Notifications } from "@mantine/notifications"; // <-- 2. IMPORTAR COMPONENTE DE NOTIFICACIONES
+import Navbar from "@/components/Navbar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -32,7 +34,9 @@ export default function RootLayout({
       </head>
       <body>
         <MantineProvider defaultColorScheme="dark">
-          {/* Renderizamos el Navbar en la parte superior de todas las páginas */}
+          {/* 3. AGREGAR CONTENEDOR DE NOTIFICACIONES */}
+          <Notifications position="top-right" zIndex={1000} />
+          
           <Navbar />
           {children}
         </MantineProvider>

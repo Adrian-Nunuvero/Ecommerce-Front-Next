@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { notifications } from "@mantine/notifications";
 import { Container, Title, Text, TextInput, PasswordInput, Button, Paper, Stack, Center, Anchor } from "@mantine/core";
 import { loginUser } from "../../lib/api";
 
@@ -23,14 +24,22 @@ export default function LoginPage() {
       localStorage.setItem("token", data.token);
       localStorage.setItem("user", JSON.stringify(data.user));
 
-      alert(`¡Bienvenido, ${data.user.name}!`);
-      
+      notifications.show ({
+        title: "¡Ingreso Exitoso!",
+        message: `¡Bienvenido, ${data.user.name}!`,
+        color: "green",
+      })
+
       // Redirigimos al catálogo y recargamos para actualizar el Navbar
       router.push("/products");
       router.refresh();
       window.location.reload();
     } catch (err: any) {
-      alert(`Error al ingresar: ${err.message}`);
+      notifications.show({
+        title: "Error al ingresar",
+        message: err.message || "Credenciales incorrectas.",
+        color: "red",
+      });
     } finally {
       setLoading(false);
     }

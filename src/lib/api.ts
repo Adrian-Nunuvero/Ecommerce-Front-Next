@@ -18,12 +18,28 @@ export interface AuthResponse {
     email: string;
     name: string;
     role: 'USER' | 'ADMIN';
+    balance: number;
   };
   token: string;
 }
 
 export type CreateProductInput = Omit<Product, 'id' | 'uuid' | 'createdAt' | 'updatedAt'>;
 export type UpdateProductInput = Partial<CreateProductInput>;
+
+// Auxiliar para obtener las cabeceras con el JWT adjunto de forma segura
+function getHeaders(contentType: boolean = true): Record<string,string> {
+  const headers: Record<string,string> = {};
+  if (contentType) {
+    headers['Content-Type'] = 'application/json';
+  }
+  if (typeof window !== 'undefined') {
+    const token = localStorage.getItem('token');
+    if (token) {
+      headers['Authorization'] = `Bearer ${token}`;
+    }
+  }
+  return headers;
+}
 
 // 1.- LLamar a todos los productos
 export async function getProducts(): Promise<Product[]> {
@@ -45,7 +61,7 @@ export async function getProductById(id: number): Promise<Product> {
 export async function createProduct(product: CreateProductInput): Promise<Product> {
     const res = await fetch(`${API_URL}/products`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: getHeaders(true),
         body: JSON.stringify(product),
     });
     if (!res.ok) {
@@ -59,7 +75,7 @@ export async function createProduct(product: CreateProductInput): Promise<Produc
 export async function updateProduct(id: number, product: UpdateProductInput): Promise<Product> {
     const res = await fetch(`${API_URL}/products/${id}`, {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json'},
+        headers: getHeaders(true),
         body: JSON.stringify(product),
     });
     if (!res.ok) {
@@ -73,6 +89,7 @@ export async function updateProduct(id: number, product: UpdateProductInput): Pr
 export async function deleteProduct(id: number): Promise<void> {
     const res = await fetch(`${API_URL}/products/${id}`, {
         method: 'DELETE',
+        headers: getHeaders(false),
     });
     if (!res.ok) throw new Error('Error al borrar el producto');
     return res.json();
@@ -102,6 +119,20 @@ export async function registerUser(payload: any): Promise<any> {
   if (!res.ok) {
     const errorData = await res.json();
     throw new Error(errorData.message || 'Error al registrarse');
+  }
+  return res.json();
+}
+
+// 8. Crear checkout de Compra con saldo demo (Pasarela de pagos)
+export async function checkoutOrder(items: { productId: number; quantity: number }[]): Promise<any> {
+  const res = await fetch(`${API_URL}/orders/checkout`, {
+    method: 'POST',
+    headers: getHeaders(true),
+    body: JSON.stringify({ items }),
+  });
+  if (!res.ok) {
+    const errorData = await res.json();
+    throw new Error(errorData.message || 'Error al procesar el pago');
   }
   return res.json();
 }

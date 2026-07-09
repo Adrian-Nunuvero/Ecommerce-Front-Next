@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Container, Title, Text, TextInput, PasswordInput, Button, Paper, Stack, Center, Anchor, Select } from "@mantine/core";
 import { registerUser } from "../../lib/api";
+import { notifications } from "@mantine/notifications";
 
 export default function RegisterPage() {
   const [name, setName] = useState("");
@@ -20,10 +21,18 @@ export default function RegisterPage() {
 
     try {
       await registerUser({ name, email, password, role });
-      alert("¡Cuenta registrada con éxito! Ya podés iniciar sesión.");
+      notifications.show({
+        title: "¡Registro Exitoso!",
+        message: "Cuenta registrada con éxito. Ya podés iniciar sesión.",
+        color: "green",
+      });
       router.push("/login");
     } catch (err: any) {
-      alert(`Error al registrarse: ${err.message}`);
+      notifications.show({
+        title: "Error al registrarse",
+        message: err.message || "Ocurrió un error al crear la cuenta.",
+        color: "red",
+      });
     } finally {
       setLoading(false);
     }
